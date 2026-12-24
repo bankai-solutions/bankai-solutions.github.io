@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://bankai-solutions.github.io/sitemap.xml
-Sitemap: https://bankai-solutions.github.io/wattberry/sitemap.xml
+Sitemap: https://bankaisolutions.eu/sitemap.xml
+Sitemap: https://bankaisolutions.eu/wattberry/sitemap.xml
