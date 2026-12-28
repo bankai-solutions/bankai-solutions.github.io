@@ -1,10 +1,11 @@
 'use strict';
-/* Страниците на проектите: общото (тема, език, появяване, видео, песни) и трите свята. При намалено движение нищо не тръгва само. */
+/* Страниците на проектите: общото (език, появяване, видео, песни) и трите свята. При намалено движение нищо не тръгва само. */
 (() => {
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, H = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a, b) => Math.max(a, Math.min(b, v)); H.classList.add('js');
 const io = new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .08 }); $$('.up').forEach(e => io.observe(e));
-const sun = $$('.sw'), name = () => sun.forEach(b => b.setAttribute('aria-checked', H.dataset.mode == 'night')); sun.forEach(b => b.onclick = () => { H.dataset.mode = H.dataset.mode == 'day' ? 'night' : 'day'; try { localStorage.mode = H.dataset.mode; localStorage.theme = H.dataset.mode == 'day' ? 'light' : 'dark' } catch (e) {} name() }); name();
-const lg = $$('.lang'); addEventListener('click', e => { lg.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false }); const a = e.target.closest('.lm a'); if (a) try { localStorage.lang = a.dataset.l } catch (x) {} }); addEventListener('keydown', e => { if (e.key == 'Escape') lg.forEach(d => { if (d.open) { d.open = false; d.firstElementChild.focus() } }) });
+const lg = $$('.lang'); addEventListener('click', e => { lg.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false }); const a = e.target.closest('.lm a'); if (a) try { localStorage.lang = a.dataset.l } catch (x) {} }); addEventListener('keydown', e => { if (e.key == 'Escape') lg.forEach(d => { if (d.open) { d.open = false; if (d.closest('dialog')) e.preventDefault(); d.firstElementChild.focus() } }) });
+/* менюто: същият диалог като в началото; Esc, кръстчето и избраната връзка го затварят */
+const menu = $('.menu'); if (menu) { $('.top .mbtn').onclick = () => { menu.showModal(); H.style.overflow = 'hidden' }; $('.x', menu).onclick = () => menu.close(); menu.addEventListener('close', () => H.style.overflow = ''); menu.addEventListener('click', e => { if (e.target.closest('a')) menu.close() }); addEventListener('pageshow', e => { if (e.persisted && menu.open) menu.close() }) }
 const root = () => { H.classList.toggle('away', scrollY > innerHeight * .4); const s = $('.seam'); if (s) s.style.setProperty('--s', clamp(scrollY / Math.max(1, H.scrollHeight - innerHeight), 0, 1)) }; addEventListener('scroll', root, { passive: true }); root();
 
 /* звук: в един момент свири само едно нещо. Песните на световете и звукът на видеото се спират взаимно */

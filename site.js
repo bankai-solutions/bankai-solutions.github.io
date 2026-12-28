@@ -11,9 +11,8 @@ fb.forEach(b => b.onclick = () => { kind = b.dataset.f; lim = 8; fb.forEach(x =>
 const jump = () => { const d = drs.find(x => '#' + x.id == location.hash); if (d) { d.hidden = false; opn(d) } }; addEventListener('hashchange', jump); jump();
 /* менюто: истински диалог, затова Esc и клавиатурата работят сами */
 const menu = $('.menu'), root = () => H.classList.toggle('away', scrollY > innerHeight * .5); $('.top .mbtn').onclick = () => { menu.showModal(); H.style.overflow = 'hidden' }; $('.menu .x').onclick = () => menu.close(); menu.addEventListener('close', () => H.style.overflow = '');
-menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { menu.close(); if (a.hash == location.hash) jump() } }); addEventListener('scroll', root, { passive: true }); root();
-/* ден и нощ: сменя се от менюто или от горната част (hero.js); окото във footer-а следи показалеца */
-const sun = document.querySelectorAll('.sw'), name = () => sun.forEach(b => b.setAttribute('aria-checked', H.dataset.mode == 'night')); window.flip = () => { H.dataset.mode = H.dataset.mode == 'day' ? 'night' : 'day'; try { localStorage.mode = H.dataset.mode } catch (e) {} name() }; sun.forEach(b => b.onclick = window.flip); name();
+menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { H.style.overflow = ''; menu.close(); if (a.hash == location.hash) jump(); const t = a.hash.length > 1 && a.pathname == location.pathname && $(a.hash); if (t && !drs.includes(t)) requestAnimationFrame(() => t.scrollIntoView()) } }); addEventListener('scroll', root, { passive: true }); root();
+/* денят и нощта следват устройството, превключвател няма; окото във footer-а следи показалеца */
 const we = $('.word svg'); addEventListener('pointermove', e => { const b = we.getBoundingClientRect(), dx = e.clientX - b.x - b.width / 2, dy = e.clientY - b.y - b.height / 2, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 260); we.style.setProperty('--x', dx / d * m * 26 + 'px'); we.style.setProperty('--y', dy / d * m * 11 + 'px') }, { passive: true });
 const gap = /^(ja|zh|ko)/.test(H.lang) ? '' : ' ';
 /* превключвателят на езици: затваря се при натискане другаде и с Esc; изборът се помни */

@@ -69,5 +69,5 @@
 
   // „bankai“ на клавиатурата: един замах през цялата страница
   let typed = ''; addEventListener('keydown', e => { if (e.target.closest('input,textarea') || e.key.length > 1) return; typed = (typed + e.key.toLowerCase()).slice(-6); if (typed !== 'bankai' && typed !== 'банкай') return; typed = '';
-    const s = document.createElement('div'); s.className = 'slash'; document.body.append(s); setTimeout(() => window.flip && flip(), 260); setTimeout(() => s.remove(), 1100) });
+    const s = document.createElement('div'); s.className = 'slash'; document.body.append(s); setTimeout(() => s.remove(), 1100) });
 })();

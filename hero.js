@@ -18,10 +18,9 @@ const wall = () => { let L = [], s, F, wave = null; const C = [RED, RED, '#c91f3
       F = L.reduce((q, e) => hypot(e.x - W * (m ? .5 : R ? .26 : .74), e.y - G * (m ? .28 : .4)) < hypot(q.x - W * (m ? .5 : R ? .26 : .74), q.y - G * (m ? .28 : .4)) ? e : q); F.h = 0; F.f = 1 }, mode() { }, focus: () => ({ x: F.x + F.px, y: F.y + F.py, r: s * .2 }),
     step(dt) { const n = night(), X = P.on ? P.x : W * (.62 + .3 * sin(now * .5)), Y = P.on ? P.y : G * (.4 + .3 * cos(now * .37)); if (wave) { wave.r += dt * max(W, G) * 1.1; if (wave.r > 2 * max(W, G)) wave = null }
       for (const e of L) { const d = hypot(e.x - X, e.y - Y); let q = n ? 1 - ss(s * 2, s * 5.5, d) : 1; if (e == F) q = 1; e.b -= dt; if (e.b < 0) e.b = 3 + random() * 6; if (e.b < .16 && e != F) q = 0; e.o = calm ? q : mix(e.o, q, .16); const m = min(1, d / (s * 4)); e.px = (X - e.x) / (d || 1) * m * s * e.f * .2; e.py = (Y - e.y) / (d || 1) * m * s * e.f * .09; if (wave && !e.w && hypot(e.x - wave.x, e.y - wave.y) < wave.r) { e.w = wave; e.t = 1 } if (e.w && !wave) e.w = null; e.t = max(0, e.t - dt * 1.7) } },
-    up(moved) { if (moved) return; wave = { x: P.x, y: P.y, r: 0 }; for (const e of L) e.w = null; flip() },
+    up(moved) { if (moved) return; wave = { x: P.x, y: P.y, r: 0 }; for (const e of L) e.w = null },
     draw() { const n = night(); for (const e of L) { const r = s * e.f * .955, q = e.t ? abs(cos(e.t * PI)) : 1; c.save(); c.translate(e.x, e.y); c.scale(max(.02, q), 1); dia(0, 0, r); c.fillStyle = C[(e.h * 10 | 0)]; c.fill(); if (r > 13) { lens(0, 0, r * .62, r * .33 * e.o + r * .02); c.fillStyle = INK; c.fill(); if (e.o > .25) { c.save(); c.clip(); if (r > 34) ball(e.px, e.py, r * .21); else { c.fillStyle = '#fff'; c.beginPath(); c.arc(e.px, e.py, r * .21, 0, 7); c.fill() } c.restore() } } c.restore() } } } };
 
-const flip = () => window.flip();
 const fit = () => { const d = min(2, devicePixelRatio || 1); W = pin.clientWidth; G = pin.clientHeight; cv.width = W * d; cv.height = G * d; cv._d = d; V && V.size() };
 const start = () => { V = wall(); V.l = 1; fit(); V.mode(night(), true); last = 0; };
 new MutationObserver(() => V && V.mode(night())).observe(H, { attributes: true, attributeFilter: ['data-mode'] });

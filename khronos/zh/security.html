@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-Hans" dir="ltr" class="own nf"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khronos 的安全：不靠服务器的加密 · Bankai Solutions</title><meta name="description" content="Khronos 的安全：不靠服务器的加密. Bankai Solutions Ltd.">
+<meta property="og:title" content="Khronos 的安全：不靠服务器的加密"><meta property="og:description" content="Khronos 的安全：不靠服务器的加密. Bankai Solutions Ltd."><link rel="canonical" href="https://getkhronos.com/zh/security.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Bankai Solutions"><meta property="og:url" content="https://bankaisolutions.eu/khronos/zh/security.html"><meta property="og:image" content="https://bankaisolutions.eu/img/og-khronos.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../favicon.ico"><link rel="apple-touch-icon" href="../../img/apple-touch-icon-180.png"><link rel="stylesheet" href="../../style.css?1798492488"><link rel="stylesheet" href="../../pages.css?1798492488">
+<script>try{document.documentElement.dataset.mode=matchMedia('(prefers-color-scheme:dark)').matches?'night':'day'}catch(e){document.documentElement.dataset.mode='day'}</script><style>.kl-w{max-width:60rem;margin:0 auto;padding:132px var(--gut) clamp(60px,8vw,110px);line-height:1.6;overflow-wrap:break-word}.kl-n{display:flex;flex-wrap:wrap;gap:8px 26px;padding:0 0 18px;margin-bottom:34px;border-bottom:1px solid var(--line);font-size:17px}.kl-n a{padding:8px 0;color:var(--ink2);text-underline-offset:5px}.kl-n a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}
+.kl-w h1{font-size:clamp(30px,4.6vw,54px);margin:10px 0 28px}.kl-w h2{font-size:clamp(21px,2.3vw,28px);margin:46px 0 14px;scroll-margin-top:96px;line-height:1.25}.kl-w h3{font-size:19px;margin:28px 0 8px;line-height:1.35}.kl-w [id]{scroll-margin-top:96px}.kl-w p,.kl-w li,.kl-w dd{max-width:44rem}.kl-w p{margin:0 0 14px}.kl-w ul,.kl-w ol{list-style:disc;padding-inline-start:1.3em;margin:0 0 16px}.kl-w ol{list-style:decimal}.kl-w li{margin:6px 0}.kl-w a{text-underline-offset:4px}
+.kl-t{columns:2;column-gap:44px;margin:0 0 20px;font-size:17px}.kl-t p{column-span:all;margin:0 0 6px;color:var(--ink2)}.kl-t a{display:block;padding:6px 0;break-inside:avoid}.kl-w dt{font-weight:700;margin-top:16px}.kl-w dd{margin:4px 0 0}.kl-w code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.kl-w pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}.kl-w h1 span{white-space:normal}.kl-x{overflow-x:auto;margin:0 0 18px}.kl-w table{border-collapse:collapse;width:100%}.kl-w td,.kl-w th{padding:10px 14px 10px 0;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}[dir=rtl] .kl-w :is(td,th){padding:10px 0 10px 14px}
+@media(max-width:700px){.kl-w{padding-top:104px;font-size:18px}.kl-t{columns:1}.kl-w h1{font-size:clamp(24px,7.6vw,34px);hyphens:manual}}</style></head><body class="pg p-kh">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="../../zh/index.html#kh" aria-label="返回 Bankai Solutions" title="返回 Bankai Solutions"><svg class="bk" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 2.500 4 6l3.500 3.500"/></svg><svg class="mk" viewBox="62 62 875 875" aria-hidden="true"><path fill="#e3263d" d="M500 62L937 499.500 500 937 62 499.500z"/><path fill="#34313b" d="M222 499.500A342.900 342.900 0 0 1 777 499.500A342.900 342.900 0 0 1 222 499.500z"/><circle cx="500" cy="500" r="93.500" fill="#fff"/></svg><span>Bankai Solutions</span></a><details class="lang "><summary aria-label="语言: 简体中文"><span class="fl" aria-hidden="true">🇨🇳</span><b>ZH</b><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500 9 4.500"/></svg></summary><div class="lm" dir="ltr"><a href="../security.html?en" lang="en" hreflang="en" data-l="en"><span class="fl" aria-hidden="true">🇬🇧</span><span>English</span></a><a href="../bg/security.html" lang="bg" hreflang="bg" data-l="bg"><span class="fl" aria-hidden="true">🇧🇬</span><span>Български</span></a><a href="../de/security.html" lang="de" hreflang="de" data-l="de"><span class="fl" aria-hidden="true">🇩🇪</span><span>Deutsch</span></a><a href="../es/security.html" lang="es" hreflang="es" data-l="es"><span class="fl" aria-hidden="true">🇪🇸</span><span>Español</span></a><a href="../fr/security.html" lang="fr" hreflang="fr" data-l="fr"><span class="fl" aria-hidden="true">🇫🇷</span><span>Français</span></a><a href="../pt/security.html" lang="pt-BR" hreflang="pt-BR" data-l="pt"><span class="fl" aria-hidden="true">🇧🇷</span><span>Português</span></a><a href="../ru/security.html" lang="ru" hreflang="ru" data-l="ru"><span class="fl" aria-hidden="true">🇷🇺</span><span>Русский</span></a><a href="../ar/security.html" lang="ar" hreflang="ar" data-l="ar"><span class="fl" aria-hidden="true">🇸🇦</span><span>العربية</span></a><a href="../hi/security.html" lang="hi" hreflang="hi" data-l="hi"><span class="fl" aria-hidden="true">🇮🇳</span><span>हिन्दी</span></a><a href="../ja/security.html" lang="ja" hreflang="ja" data-l="ja"><span class="fl" aria-hidden="true">🇯🇵</span><span>日本語</span></a><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans" data-l="zh" aria-current=true><span class="fl" aria-hidden="true">🇨🇳</span><span>简体中文</span></a></div></details><button class="mbtn" type="button" aria-haspopup="dialog">菜单<svg class="peep" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" transform="rotate(45 20 20)" fill="#E3263D"/><path class="ld" d="M7 20Q20 6 33 20Q20 34 7 20Z" fill="#242229"/><circle class="pp2" cx="20" cy="20" r="4.6" fill="#fff"/></svg></button></header>
+<dialog class="menu" aria-label="菜单"><div class="mtop"><a class="brand" href="../../zh/index.html"><svg class="mk" viewBox="62 62 875 875" aria-hidden="true"><path fill="#e3263d" d="M500 62L937 499.500 500 937 62 499.500z"/><path fill="#34313b" d="M222 499.500A342.900 342.900 0 0 1 777 499.500A342.900 342.900 0 0 1 222 499.500z"/><circle cx="500" cy="500" r="93.500" fill="#fff"/></svg><span>Bankai Solutions</span></a><button class="mbtn x" type="button">关闭<svg class="peep" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" transform="rotate(45 20 20)" fill="#E3263D"/><path class="ld" d="M7 20Q20 6 33 20Q20 34 7 20Z" fill="#242229"/><circle class="pp2" cx="20" cy="20" r="4.6" fill="#fff"/></svg></button></div><div class="mbody"><ul class="mp"><li><a href="../../wattberry/zh/index.html"><span class="ic" style="--c:#DFE5FF"><img src="../../img/wattberry-mark.svg" alt=""></span><b>Wattberry</b></a></li><li><a href="../../khronos/zh/index.html" aria-current=page><span class="ic fu" style="--c:#15110f"><img src="../../img/khronos.svg" alt=""></span><b>Khronos</b></a></li><li><a href="../../needle-beat/zh/index.html"><span class="ic fu" style="--c:#4B2F9E"><img src="../../img/needle.png" alt=""></span><b>Needle Beat</b></a></li><li><a href="../../wild-hoops/zh/index.html"><span class="ic fu" style="--c:#ffc531"><img src="../../img/wild-hoops-icon.svg" alt=""></span><b>Wild Hoops</b></a></li><li><a href="../../tow-parade/zh/index.html"><span class="ic fu" style="--c:#0b6e4f"><img src="../../img/tp/icon.webp" alt=""></span><b>Tow Parade</b></a></li></ul><div class="ms"><a href="../../zh/index.html#studio">工作室</a><a href="../../zh/index.html#contact">打个招呼</a><div class="two"><details class="lang big"><summary aria-label="语言: 简体中文"><span class="fl" aria-hidden="true">🇨🇳</span><b>简体中文</b><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.500 6 7.500 9 4.500"/></svg></summary><div class="lm" dir="ltr"><a href="../security.html?en" lang="en" hreflang="en" data-l="en"><span class="fl" aria-hidden="true">🇬🇧</span><span>English</span></a><a href="../bg/security.html" lang="bg" hreflang="bg" data-l="bg"><span class="fl" aria-hidden="true">🇧🇬</span><span>Български</span></a><a href="../de/security.html" lang="de" hreflang="de" data-l="de"><span class="fl" aria-hidden="true">🇩🇪</span><span>Deutsch</span></a><a href="../es/security.html" lang="es" hreflang="es" data-l="es"><span class="fl" aria-hidden="true">🇪🇸</span><span>Español</span></a><a href="../fr/security.html" lang="fr" hreflang="fr" data-l="fr"><span class="fl" aria-hidden="true">🇫🇷</span><span>Français</span></a><a href="../pt/security.html" lang="pt-BR" hreflang="pt-BR" data-l="pt"><span class="fl" aria-hidden="true">🇧🇷</span><span>Português</span></a><a href="../ru/security.html" lang="ru" hreflang="ru" data-l="ru"><span class="fl" aria-hidden="true">🇷🇺</span><span>Русский</span></a><a href="../ar/security.html" lang="ar" hreflang="ar" data-l="ar"><span class="fl" aria-hidden="true">🇸🇦</span><span>العربية</span></a><a href="../hi/security.html" lang="hi" hreflang="hi" data-l="hi"><span class="fl" aria-hidden="true">🇮🇳</span><span>हिन्दी</span></a><a href="../ja/security.html" lang="ja" hreflang="ja" data-l="ja"><span class="fl" aria-hidden="true">🇯🇵</span><span>日本語</span></a><a href="../zh/security.html" lang="zh-Hans" hreflang="zh-Hans" data-l="zh" aria-current=true><span class="fl" aria-hidden="true">🇨🇳</span><span>简体中文</span></a></div></details></div></div></div></dialog>
+<main id="main"><div class="kl-w"><nav class="kl-n" aria-label="Khronos"><a href="privacy.html">隐私政策</a><a href="terms.html">使用条款</a><a href="security.html" aria-current=page>安全</a><a href="https://getkhronos.com/zh/security.html" dir="ltr">getkhronos.com</a></nav>
+<section><div><h1>安全</h1><p>个人安全系统，保存密码、卡片、证件和密钥。 <br>完全离线，适用于 iPhone、Android、Mac 和 Windows。发布者：Bankai Solutions LTD(UIC 207944545)。</p><div><div class="kl-t"><p>本页内容</p><a href="#report">报告漏洞</a><a href="#next">接下来会发生什么</a><a href="#limits">已知限制</a><a href="#keys">用于核对的密钥</a><a href="#verify">检查下载的文件</a><a href="#advisories">安全公告</a></div><div><div><p>Khronos 没有服务器、账户和网络代码，也从不自行检查更新。所以我们在这里说明安全问题，列出为版本签名的密钥，并告诉你如何确认下载的文件来自我们。</p>
+<p>最新版本：<strong>1.2</strong>,发布于 2026年12月28日</p>
+<div><h2 id="report">报告漏洞</h2>
+<p>写信至 <a href="mailto:security@getkhronos.com">security@getkhronos.com</a>。描述问题，如果可以，请写明复现步骤。请提供应用版本(在设置的最下方)、设备和系统版本。</p>
+<p>不要发送你的保险库、主密码、因素或真实密码：我们不需要它们。如果示例需要保险库，请用测试密码新建一个。</p>
+<p>目前还没有用于加密邮件的密钥。如果细节敏感，请先不带细节写信，我们再商定发送方式。</p>
+<p>在修复版本发布之前，请不要公开细节。</p>
+</div><div><h2 id="next">接下来会发生什么</h2>
+<ol><li>我们会在 7 天内确认收到你的消息。</li><li>我们会在 10 个工作日内告诉你能否复现以及严重程度。</li><li>修复会以新版本发布。我们的目标是：严重问题 30 天，高危问题 60 天，其他问题 90 天。细节何时公开将与你商定，通常不晚于报告后 90 天。</li><li>随新版本，我们会在此页面发布公告：影响什么、哪些版本、该怎么做。如你愿意，我们会署上你的名字。</li><li>Khronos 从不自行检查更新：请关注此页面和你安装它的商店。</li></ol>
+</div><div><h2 id="limits">已知限制</h2>
+<p>这些限制是安全模型的一部分，本身不是漏洞。如果你发现能比描述的走得更远，请写信给我们。</p>
+<ul><li>保险库解锁时设备已被入侵：以你的身份运行的恶意软件能看到你看到的内容。</li><li>弱的或与个人相关的主密码：强度检查只是估算，不是保证。</li><li>忘记密码或丢失因素：我们无法恢复，这是设计使然。只有你自己准备的东西能帮上忙：恢复密钥（纸上的 24 个词）或六个词的数据包。拿到这 24 个词的人也能设置新密码。</li><li>文件的旧副本：拥有旧副本的人可以用它尝试密码，而两份不同时间的副本会显示哪个隔间发生了变化(也就暴露了隐藏保险库)。</li><li>密码错误后递增的等待时间保存在内存中：重启会将其清零(Argon2 仍让每次猜测都很慢)。</li></ul>
+</div><div><h2 id="keys">用于核对的密钥</h2>
+<p>为校验和签名的密钥(ed25519),指纹：</p><code dir="ltr">SHA256:Iy2yfJswVlmx1m9Hc6/4dB4U8JVsMHiZoD35I5l6ZFo</code>
+<p>公钥：</p><code dir="ltr">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMiXpgxkGeqnQjLiwbkr89t7LnH9umzWGONnQ0Xf2b6T</code>
+<p>为 Android 应用签名的证书(SHA-256):</p><code dir="ltr">55bd4219f3ea2290d5299c8061b4af5b2f1f1de10e24cc8119ba225cd130df41</code>
+<p>同一证书，按 Google Play 和 keytool 显示的格式：</p><code dir="ltr">55:BD:42:19:F3:EA:22:90:D5:29:9C:80:61:B4:AF:5B:2F:1F:1D:E1:0E:24:CC:81:19:BA:22:5C:D1:30:DF:41</code>
+<p>目前 Mac 应用仅在本地签名(ad hoc),没有 Apple Developer ID，也未经公证。macOS 无法替你确认发布者，所以打开前请核对下面的校验和。</p>
+<p>iPhone 应用请仅从 App Store 安装：iOS 会自行检查签名，无需手动比较。</p>
+<p>如果其中任何密钥被更换，我们会在这里发布公告。</p>
+</div><div><h2 id="verify">检查下载的文件</h2>
+<p>本站的每个下载旁都有 <code>SHA256SUMS.txt</code>(<code>Khronos-1.2.0-arm64.dmg</code>, <code>Khronos-1.2.0-windows-x64.exe</code>, <code>Khronos-1.2.0-windows-arm64.exe</code>, <code>BUILD_INFO.txt</code> 的校验和)及其签名 <code>SHA256SUMS.txt.sig</code>。把它们和下载的文件放在同一文件夹，然后在终端中运行：</p>
+<p>保存此页面上的公钥并检查其指纹，必须与上面的一致：</p>
+<pre dir="ltr"><code>echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMiXpgxkGeqnQjLiwbkr89t7LnH9umzWGONnQ0Xf2b6T' &gt; RELEASE_KEY.pub
+ssh-keygen -lf RELEASE_KEY.pub</code></pre>
+<p>请将指纹与 GitHub 上的副本比对，本网站无法更改那份副本：<a href="https://github.com/gogovprivate-cmd/khronos" rel="noopener noreferrer" dir="ltr">github.com/gogovprivate-cmd/khronos</a></p>
+<p>检查签名和校验和：</p>
+<pre dir="ltr"><code>echo &quot;khronos $(cat RELEASE_KEY.pub)&quot; &gt; allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I khronos -n khronos-release -s SHA256SUMS.txt.sig &lt; SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt</code></pre>
+<p>预期结果：<code>Good "khronos-release" signature for khronos with ED25519 key SHA256:Iy2yfJswVlmx1m9Hc6/4dB4U8JVsMHiZoD35I5l6ZFo</code>，每个下载的文件显示 <code>Khronos-1.2.0-arm64.dmg: OK</code>。如果只下载了其中一个文件，请在最后一条命令后加上 <code>--ignore-missing</code>。</p>
+<p>在 Windows 上，在命令提示符中：<code>certutil -hashfile Khronos-1.2.0-windows-x64.exe SHA256</code>（ARM 版文件则用 <code>certutil -hashfile Khronos-1.2.0-windows-arm64.exe SHA256</code>）,并将结果与 <code>SHA256SUMS.txt</code> 中该文件的那一行比较。</p>
+<p>我们不提供 Android 安装文件(APK)：请只从 Google Play 获取应用。其他来源的 APK 都不是我们发布的。</p>
+<p>如果看到 <code>Could not verify signature</code> 或 <code>FAILED</code>,请不要打开文件，并给我们写信。</p>
+</div><div><h2 id="advisories">安全公告</h2>
+<p>最新的在前。 版本号从 1.0 重新开始。此前的公告针对测试版本，使用旧编号：其中的所有问题都已在 1.0 中修复。</p>
+<article id="KHR-2026-07">
+<h3>KHR-2026-07 · 2026年10月1日</h3>
+<dl><dt>严重程度</dt><dd><span>中</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">1.3.0</span> (旧编号)</dd><dt>修复于</dt><dd>1.3.1 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-07">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-06">
+<h3>KHR-2026-06 · 2026年10月1日</h3>
+<dl><dt>严重程度</dt><dd><span>低</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">≤ 1.2.3</span> (旧编号)</dd><dt>修复于</dt><dd>1.3 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-06">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-05">
+<h3>KHR-2026-05 · 2026年9月26日</h3>
+<dl><dt>严重程度</dt><dd><span>低</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">≤ 1.2.2</span> (旧编号)</dd><dt>修复于</dt><dd>1.2.3 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-05">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-04">
+<h3>KHR-2026-04 · 2026年9月26日</h3>
+<dl><dt>严重程度</dt><dd><span>高</span></dd><dt>平台</dt><dd>iPhone, Android, Mac</dd><dt>受影响的版本</dt><dd><span dir="ltr">≤ 1.2.1</span> (旧编号)</dd><dt>修复于</dt><dd>1.2.2 (旧编号)</dd><dt>已撤回的版本</dt><dd><span dir="ltr">1.2.1 (iPhone, Android)</span> (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-04">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-03">
+<h3>KHR-2026-03 · 2026年9月25日</h3>
+<dl><dt>严重程度</dt><dd><span>中</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">≤ 1.2.0</span> (旧编号)</dd><dt>修复于</dt><dd>1.2.1 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-03">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-02">
+<h3>KHR-2026-02 · 2026年9月25日</h3>
+<dl><dt>严重程度</dt><dd><span>中</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">≤ 1.1.0</span> (旧编号)</dd><dt>修复于</dt><dd>1.2 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-02">此公告的完整文本为英文 </a></p>
+</article>
+<article id="KHR-2026-01">
+<h3>KHR-2026-01 · 2026年9月25日</h3>
+<dl><dt>严重程度</dt><dd><span>高</span></dd><dt>平台</dt><dd>Mac, iPhone, Android</dd><dt>受影响的版本</dt><dd><span dir="ltr">1.0.0</span> (旧编号)</dd><dt>修复于</dt><dd>1.1 (旧编号)</dd></dl>
+<p><a href="https://getkhronos.com/security.html#KHR-2026-01">此公告的完整文本为英文 </a></p>
+</article>
+<h3 id="versions">所有版本</h3>
+<div><div class="kl-x"><table><thead><tr><th>版本</th><th>日期</th><th>公告</th></tr></thead><tbody>
+<tr><td>1.2</td><td>2026年12月28日</td><td>—</td></tr>
+<tr><td>1.1</td><td>2026年12月10日</td><td>—</td></tr>
+<tr><td>1.0</td><td>2026年12月8日</td><td>—</td></tr>
+</tbody></table></div></div>
+<p>用于自动查找此联系方式的文件(RFC 9116): <a href="https://getkhronos.com/.well-known/security.txt" dir="ltr">/.well-known/security.txt</a></p></div></div></div></div></div></section>
+</div></main>
+<footer class="pf"><div class="mos"><h2>工作室的更多作品</h2><div><a class="mo" href="../../wattberry/zh/index.html"><span class="ic" style="--c:#DFE5FF"><img src="../../img/wattberry-mark.svg" alt=""></span><b>Wattberry</b><small>现已推出</small></a><a class="mo" href="../../needle-beat/zh/index.html"><span class="ic fu" style="--c:#4B2F9E"><img src="../../img/needle.png" alt=""></span><b>Needle Beat</b><small>现已推出</small></a><a class="mo" href="../../wild-hoops/zh/index.html"><span class="ic fu" style="--c:#ffc531"><img src="../../img/wild-hoops-icon.svg" alt=""></span><b>Wild Hoops</b><small>开发中</small></a><a class="mo" href="../../tow-parade/zh/index.html"><span class="ic fu" style="--c:#0b6e4f"><img src="../../img/tp/icon.webp" alt=""></span><b>Tow Parade</b><small>即将推出</small></a></div></div><div class="law"><p>© 2026 Bankai Solutions Ltd.（UIC 207944545），保加利亚瓦尔纳</p><p>本网站不使用 Cookie，也不会跟踪你。 <a href="https://bankaisolutions.eu/privacy/" style="color:inherit;white-space:nowrap">隐私</a></p><p>Khronos: <a href="privacy.html" style="color:inherit">隐私政策</a> · <a href="terms.html" style="color:inherit">使用条款</a> · <a href="security.html" style="color:inherit">安全</a></p><p>Mac、iPhone 和 App Store 是 Apple Inc. 的商标。Android 是 Google LLC 的商标。Windows 是 Microsoft 的商标。</p></div></footer><script src="../../pages.js?1798492488" defer></script></body></html>
